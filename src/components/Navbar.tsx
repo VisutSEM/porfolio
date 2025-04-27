@@ -50,7 +50,7 @@ const Navbar = () => {
           <div className="text-lg md:text-xl font-bold text-khmer-primary dark:text-khmer-secondary">
             <a href="#hero" className="flex items-center space-x-2">
               <span className="text-2xl">🧠</span>
-              <span>សម្បត្តិ​កូដ</span>
+              <span>វិសុតកូដ កូនខ្មែរ</span>
             </a>
           </div>
 

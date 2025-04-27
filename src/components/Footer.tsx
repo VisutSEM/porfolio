@@ -19,7 +19,7 @@ const Footer = () => {
           {/* Social Media Links */}
           <div className="flex space-x-4 mb-6">
             <a
-              href="https://github.com"
+              href="https://github.com/VisutSEM"
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-khmer-primary transition-colors"
@@ -28,7 +28,7 @@ const Footer = () => {
               <Github size={20} />
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/sem-visut-3960b3275?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-khmer-primary transition-colors"
@@ -37,7 +37,7 @@ const Footer = () => {
               <Linkedin size={20} />
             </a>
             <a
-              href="https://twitter.com"
+              href="https://x.com/thesut4u?s=21"
               target="_blank"
               rel="noreferrer"
               className="text-muted-foreground hover:text-khmer-primary transition-colors"
@@ -49,7 +49,7 @@ const Footer = () => {
 
           {/* Copyright */}
           <p className="text-sm text-center text-muted-foreground mb-6">
-            &copy; {currentYear} សម្បត្តិ​កូដ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            &copy; {currentYear} វិសុត​កូដ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
           </p>
 
           {/* Back to Top Button */}

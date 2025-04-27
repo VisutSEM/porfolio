@@ -52,7 +52,7 @@ const ContactSection = () => {
                     <div>
                       <h4 className="font-medium">អ៊ីមែល</h4>
                       <p className="text-sm text-muted-foreground">
-                        vichitra@example.com
+                        svisut123@gmail.com
                       </p>
                     </div>
                   </div>
@@ -64,7 +64,7 @@ const ContactSection = () => {
                     <div>
                       <h4 className="font-medium">ទូរស័ព្ទ</h4>
                       <p className="text-sm text-muted-foreground">
-                        +855 12 345 678
+                        +855 92 520 833
                       </p>
                     </div>
                   </div>

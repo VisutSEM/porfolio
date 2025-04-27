@@ -54,7 +54,7 @@ const HeroSection = () => {
         <div className="max-w-3xl mx-auto text-center">
           <div className="animate-fade-in">
             <h1 className="text-4xl md:text-6xl font-bold mb-6">
-              សូមស្វាគមន៍មកកាន់ផលប័ត្ររបស់ខ្ញុំ
+              សូមស្វាគមន៍មកកាន់គេហទំព័ររបស់ខ្ញុំ​ វិសុត កូនខ្មែរធ្វើបាន
             </h1>
             <div className="flex justify-center mb-6">
               <div className="h-20 md:h-24 flex items-center text-xl md:text-2xl font-medium text-khmer-primary dark:text-khmer-secondary">

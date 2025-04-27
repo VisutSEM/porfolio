@@ -34,7 +34,7 @@ const AboutSection = () => {
           {/* About Content */}
           <div className="lg:col-span-2">
             <h3 className="text-2xl font-bold mb-4">
-              ជម្រាបសួរ! ខ្ញុំឈ្មោះ <span className="text-khmer-primary dark:text-khmer-secondary">វិចិត្ររតនៈ</span>
+              ជម្រាបសួរ! ខ្ញុំឈ្មោះ <span className="text-khmer-primary dark:text-khmer-secondary">សេម​ វិសុត </span>
             </h3>
             
             <p className="mb-4">
