@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,6 +62,13 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				// Khmer Portfolio Theme Colors
+				khmer: {
+					primary: '#00897B', // Teal
+					secondary: '#FF7043', // Orange
+					accent: '#FFB74D', // Light Orange
+					neutral: '#546E7A', // Blue Grey
 				}
 			},
 			borderRadius: {
@@ -70,26 +78,51 @@ export default {
 			},
 			keyframes: {
 				'accordion-down': {
-					from: {
-						height: '0'
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)'
-					}
+					from: { height: '0' },
+					to: { height: 'var(--radix-accordion-content-height)' },
 				},
 				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)'
-					},
-					to: {
-						height: '0'
-					}
-				}
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: '0' },
+				},
+				'fade-in': {
+					'0%': { opacity: '0', transform: 'translateY(10px)' },
+					'100%': { opacity: '1', transform: 'translateY(0)' },
+				},
+				'fade-out': {
+					'0%': { opacity: '1', transform: 'translateY(0)' },
+					'100%': { opacity: '0', transform: 'translateY(10px)' },
+				},
+				'typing': {
+					'0%': { width: '0' },
+					'50%': { width: '100%' },
+					'100%': { width: '100%' },
+				},
+				'blink-caret': {
+					'0%, 100%': { borderColor: 'transparent' },
+					'50%': { borderColor: 'hsl(var(--primary))' },
+				},
+				'float': {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' },
+				},
+				'cursor-ping': {
+					'75%, 100%': { transform: 'scale(1.5)', opacity: 0 },
+				},
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
-			}
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'fade-in': 'fade-in 0.5s ease-out',
+				'fade-out': 'fade-out 0.5s ease-out',
+				'typing': 'typing 3.5s steps(30, end)',
+				'blink-caret': 'blink-caret 0.75s step-end infinite',
+				'float': 'float 6s ease-in-out infinite',
+				'cursor-ping': 'cursor-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite',
+			},
+			fontFamily: {
+				'khmer': ['Kantumruy Pro', 'sans-serif'],
+			},
 		}
 	},
 	plugins: [require("tailwindcss-animate")],
