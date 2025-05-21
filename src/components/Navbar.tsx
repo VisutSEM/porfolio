@@ -49,8 +49,8 @@ const Navbar = () => {
           {/* Logo */}
           <div className="text-lg md:text-xl font-bold text-khmer-primary dark:text-khmer-secondary">
             <a href="#hero" className="flex items-center space-x-2">
-              <span className="text-2xl">🧠</span>
-              <span>វិសុតកូដ កូនខ្មែរ</span>
+              <span className="text-2xl">👨🏻‍💻</span>
+              <span>វិសុត Software Developer</span>
             </a>
           </div>
 

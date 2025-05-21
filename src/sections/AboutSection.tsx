@@ -20,7 +20,7 @@ const AboutSection = () => {
             <div className="relative mx-auto max-w-xs">
               <div className="w-full h-64 md:h-80 relative z-10">
                 <img
-                  src="https://images.unsplash.com/photo-1649972904349-6e44c42644a7"
+                  src="https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/499676659_1623806261671659_5863763393261211608_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_ohc=umDAzIXPNpsQ7kNvwHK4kNM&_nc_oc=AdnTHdB7fwai56eNEkVqN4Po9uKFyJhsuhBA0g4adFGSdLq_i4gcI27NT-vqG41MC3g&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=3jGozXNduOn2WzTTnqx5jw&oh=00_AfLnGwGjSsj3HTOqPPQPr9O-Zw4MGMdzyh5-2a8G3MzCiA&oe=6833BF0D"
                   alt="រូបថតផលប័ត្រ"
                   className="w-full h-full object-cover rounded-lg shadow-lg"
                 />
@@ -38,11 +38,11 @@ const AboutSection = () => {
             </h3>
             
             <p className="mb-4">
-              ខ្ញុំជាអ្នកអភិវឌ្ឍន៍កម្មវិធីចំនួន ៥ ឆ្នាំបទពិសោធន៍។ ខ្ញុំមានជំនាញខាងការបង្កើតគេហទំព័រទំនើបៗ និងកម្មវិធីទូរស័ព្ទ។ ខ្ញុំចូលចិត្តដោះស្រាយបញ្ហាកម្មវិធី និងបង្កើតដំណោះស្រាយដែលមានប្រសិទ្ធិភាពខ្ពស់។
+              ខ្ញុំជាអ្នកអភិវឌ្ឍន៍កម្មវិធីចំនួន 2 ឆ្នាំបទពិសោធន៍។ ខ្ញុំមានជំនាញខាងការបង្កើតគេហទំព័រទំនើបៗ និងកម្មវិធីទូរស័ព្ទ។ ខ្ញុំចូលចិត្តដោះស្រាយបញ្ហាកម្មវិធី និងបង្កើតដំណោះស្រាយដែលមានប្រសិទ្ធិភាពខ្ពស់។
             </p>
             
             <p className="mb-4">
-              ខ្ញុំបានបញ្ចប់ការសិក្សាថ្នាក់បរិញ្ញាបត្រផ្នែកវិទ្យាសាស្ត្រកុំព្យូទ័រនៅសាកលវិទ្យាល័យភូមិន្ទភ្នំពេញ។ បច្ចុប្បន្ន ខ្ញុំកំពុងធ្វើការជាមួយបច្ចេកវិទ្យាទំនើបៗដូចជា React, Node.js, និង ឧបករណ៍ AI ជាដើម។
+             បច្ចុប្បន្ន ខ្ញុំកំពុងសិក្សាថ្នាក់បរិញ្ញាបត្រផ្នែក Software Development នៅសាកលវិទ្យាល័យន័រតុន។ បច្ចុប្បន្ន ខ្ញុំកំពុងធ្វើការជាមួយបច្ចេកវិទ្យាទំនើបៗដូចជា Java Programming, Python, Flutter, និង ឧបករណ៍ AI ជាដើម។
             </p>
             
             <p className="mb-6">
@@ -52,9 +52,9 @@ const AboutSection = () => {
             {/* Skills Summary */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-6">
               {[
-                { name: "HTML/CSS", level: "ជំនាញខ្ពស់" },
-                { name: "JavaScript", level: "ជំនាញខ្ពស់" },
-                { name: "React", level: "ជំនាញខ្ពស់" },
+                { name: "Flutter", level: "ជំនាញខ្ពស់" },
+                { name: "Java", level: "ជំនាញខ្ពស់" },
+                { name: "Python", level: "ជំនាញខ្ពស់" },
                 { name: "Node.js", level: "ជំនាញមធ្យម" },
                 { name: "PHP", level: "ជំនាញមធ្យម" },
                 { name: "Python", level: "ជំនាញមូលដ្ឋាន" },

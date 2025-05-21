@@ -3,8 +3,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Code } from "lucide-react";
 
 const frontendSkills = [
-  { name: "HTML/CSS", percentage: 95 },
-  { name: "JavaScript", percentage: 90 },
+  { name: "Flutter", percentage: 95 },
+  { name: "Dart", percentage: 90 },
   { name: "React", percentage: 85 },
   { name: "TypeScript", percentage: 80 },
   { name: "Tailwind CSS", percentage: 90 },

@@ -7,31 +7,31 @@ import { ChevronLeft, ChevronRight, MessageSquare } from "lucide-react";
 const testimonials = [
   {
     id: 1,
-    name: "សុវណ្ណ វិសាល",
+    name: "Visut",
     role: "នាយកក្រុមហ៊ុនបច្ចេកវិទ្យា",
     testimonial: "ការងាររបស់ វិសុត ពិតជាអស្ចារ្យ និងប្រកបដោយវិជ្ជាជីវៈ។ គាត់មានសមត្ថភាពក្នុងការបង្កើតកម្មវិធីដែលឆ្លើយតបទៅនឹងតម្រូវការអតិថិជន និងប្រើប្រាស់បច្ចេកវិទ្យាថ្មីៗបានយ៉ាងល្អ។",
-    image: "https://randomuser.me/api/portraits/men/32.jpg",
+    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/497805419_1620081888710763_1626677480553175807_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=TGwdbtQI8vsQ7kNvwESgf0V&_nc_oc=AdnoLqseU2dVNXONJ5l3eByfv0CDbkbRTU8L4N13j-_eA3sn16u3GFILfCgUXyqiOpA&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=ULET2u_pyjsa8AmyAfVGvQ&oh=00_AfLFSiVckdzoCe1EHuWHziozljM1GGnhJCPWiUec-IJWWQ&oe=6833E722",
   },
   {
     id: 2,
-    name: "សុភា មាលា",
+    name: "Seav Heng",
     role: "នាយិកាផ្នែកទីផ្សារ",
     testimonial: "ខ្ញុំបានធ្វើការជាមួយ វិសុត លើគម្រោងគេហទំព័ររបស់យើង។ គាត់មានការយល់ដឹងយ៉ាងច្បាស់ពីតម្រូវការអាជីវកម្ម និងអាចបកប្រែទៅជាកម្មវិធីដែលមានគុណភាព។",
-    image: "https://randomuser.me/api/portraits/women/44.jpg",
+    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/497541440_122126209022818602_8183801760002669632_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=7DSK1cmdzpQQ7kNvwGFul5-&_nc_oc=AdmNndqCqu1QMh1og5V1DC2SAn1zkwstNezEgwW-VaJYiy-Pdr6GlduCUykXJrEzVuE&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=GHV3fUBXv2EDOD1QVhSIOg&oh=00_AfIEmzzFxzjtiqsMIKbWTazlBehjKddhvVW9bmIgA6fX1g&oe=6833B920",
   },
   {
     id: 3,
-    name: "បុរិន្ទ សុផល",
+    name: "Hak Mouyshang",
     role: "អ្នករចនា UI/UX",
     testimonial: "ខ្ញុំពេញចិត្តនឹងការធ្វើការជាមួយ​ វិសុត ណាស់។ គាត់មានការយល់ដឹងយ៉ាងជ្រាលជ្រៅពីបទពិសោធន៍អ្នកប្រើប្រាស់ និងអាចបង្កើតអន្តរកម្មដែលប្រើប្រាស់ងាយស្រួល។",
-    image: "https://randomuser.me/api/portraits/men/67.jpg",
+    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/486782642_1705534710362570_299244655913855834_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=T1YNLgxpeCoQ7kNvwGlwjpe&_nc_oc=Adk56M0KaGE0sKXV_ZnT-QoQipD0yTicwnKwracW-ChQ-XWcRxWIiLOgfPT_TnQZThA&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=q1EgoXRqyL8eEFCjH1hzKQ&oh=00_AfJXIw1yhn_P7wz3qRMYyzK5r9-AzauuN7hO5bxIXpsy2g&oe=6833B6CC",
   },
   {
     id: 4,
-    name: "មករា ចន្ទី",
+    name: "Meng Hai",
     role: "នាយកគ្រប់គ្រងគម្រោង",
     testimonial: "វិសុត គឺជាអ្នកអភិវឌ្ឍន៍លំដាប់កំពូល។ គាត់អាចដោះស្រាយបញ្ហាស្មុគស្មាញ និងធ្វើការងារបានសម្រេចតាមពេលវេលាកំណត់ជានិច្ច។",
-    image: "https://randomuser.me/api/portraits/women/17.jpg",
+    image: "https://scontent.fpnh11-2.fna.fbcdn.net/v/t39.30808-6/489905217_589506164150377_7587723342327902456_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=oj8voL7G290Q7kNvwHbfTF5&_nc_oc=AdlIWhpCVmEGEsEnJu5vyqaCtNIFm-6_D5drYxUNdEQDkUv7Coq8aUSy6xY4V_tjfg0&_nc_zt=23&_nc_ht=scontent.fpnh11-2.fna&_nc_gid=EpccNjH7ZgB36deaNFomwg&oh=00_AfKss_8RwRFcovvSLc7cs1aporKtZH_RZT3-niDaeb_hEQ&oe=6833E354",
   },
 ];
 

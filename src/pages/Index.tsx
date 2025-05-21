@@ -15,12 +15,12 @@ const Index = () => {
   // Add meta tags for SEO
   useEffect(() => {
     document.documentElement.lang = "km";
-    document.title = "គម្រោងផលប័ត្រ - Portfolio Project";
+    document.title = "Visut-Developer";
     
     // Meta description
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute("content", "ផលប័ត្ររបស់អ្នកអភិវឌ្ឍន៍កម្មវិធី");
+      metaDescription.setAttribute("content", "My Portfolio");
     }
   }, []);
 
