@@ -93,20 +93,25 @@ const ProjectsSection = () => {
           គម្រោង
         </h2>
 
+        <p className="section-copy mb-12">
+          ខាងក្រោមគឺជាគំរូនៃអ្វីដែលខ្ញុំបានស្ថាបនា ដោយចាប់ពី mobile apps ទៅ
+          web platforms និង backend services ដែលផ្តោតលើភាពច្បាស់លាស់ និងភាពងាយប្រើ។
+        </p>
+
         {/* Category Filter */}
-        <div className="flex justify-center mb-10">
+        <div className="surface-panel mx-auto mb-10 max-w-4xl p-3">
           <Tabs 
             defaultValue="all" 
             value={activeCategory}
             onValueChange={setActiveCategory}
-            className="w-full max-w-lg"
+            className="w-full"
           >
-            <TabsList className="w-full grid grid-cols-2 md:grid-cols-5 h-auto">
+            <TabsList className="w-full grid grid-cols-2 md:grid-cols-5 h-auto rounded-[1.25rem] bg-transparent p-0">
               {categories.map((category) => (
                 <TabsTrigger
                   key={category.value}
                   value={category.value}
-                  className="py-2 data-[state=active]:bg-khmer-primary data-[state=active]:text-white dark:data-[state=active]:bg-khmer-secondary"
+                  className="rounded-[1rem] py-3 data-[state=active]:bg-gradient-to-r data-[state=active]:from-khmer-primary data-[state=active]:to-khmer-secondary data-[state=active]:text-white"
                 >
                   {category.label}
                 </TabsTrigger>
@@ -133,7 +138,7 @@ const ProjectsSection = () => {
 
         {/* View All Projects Button */}
         <div className="text-center">
-          <Button variant="outline" className="group">
+          <Button variant="outline" className="group border-khmer-primary/20 bg-white/70 backdrop-blur hover:border-khmer-primary/40 hover:bg-khmer-primary/5 dark:bg-slate-950/40">
             <Folder className="mr-2 h-4 w-4 transition-transform group-hover:rotate-6" />
             មើលគម្រោងទាំងអស់
           </Button>

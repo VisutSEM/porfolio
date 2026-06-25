@@ -15,7 +15,7 @@ const Index = () => {
   // Add meta tags for SEO
   useEffect(() => {
     document.documentElement.lang = "km";
-    document.title = "Visut-Developer";
+    document.title = "Visut SEM | Portfolio";
     
     // Meta description
     const metaDescription = document.querySelector('meta[name="description"]');
@@ -42,24 +42,29 @@ const Index = () => {
 
   return (
     <div className="min-h-screen relative">
-      {/* Custom cursor (desktop only) */}
-      {!isMobile && <CustomCursor />}
-      
-      <Navbar />
-      
-      <main>
-        <HeroSection />
-        <AboutSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <TestimonialsSection />
-        <ContactSection />
-      </main>
-      
-      <Footer />
-      
-      {/* Google Analytics Placeholder */}
-      {/* Google Analytics script would go here */}
+      <div className="site-shell">
+        <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="absolute -top-32 left-[-8rem] h-96 w-96 rounded-full bg-khmer-primary/15 blur-3xl" />
+          <div className="absolute top-1/4 right-[-7rem] h-[28rem] w-[28rem] rounded-full bg-khmer-secondary/15 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-khmer-accent/15 blur-3xl" />
+        </div>
+
+        {/* Custom cursor (desktop only) */}
+        {!isMobile && <CustomCursor />}
+
+        <Navbar />
+
+        <main className="relative">
+          <HeroSection />
+          <AboutSection />
+          <ProjectsSection />
+          <SkillsSection />
+          <TestimonialsSection />
+          <ContactSection />
+        </main>
+
+        <Footer />
+      </div>
     </div>
   );
 };

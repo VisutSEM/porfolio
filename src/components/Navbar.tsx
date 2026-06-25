@@ -38,57 +38,59 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed left-1/2 top-4 z-50 w-[calc(100%-1.5rem)] max-w-6xl -translate-x-1/2 transition-all duration-300 ${
         scrolled
-          ? "bg-white/80 dark:bg-slate-900/80 shadow-md backdrop-blur-md"
-          : "bg-transparent"
+          ? "surface-panel"
+          : "bg-white/35 backdrop-blur-xl border border-white/40 dark:bg-slate-950/20 dark:border-white/10"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="px-4 md:px-6">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <div className="text-lg md:text-xl font-bold text-khmer-primary dark:text-khmer-secondary">
             <a href="#hero" className="flex items-center space-x-2">
-              <span className="text-2xl">👨🏻‍💻</span>
-              <span>វិសុត Software Developer</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-khmer-primary to-khmer-secondary text-base text-white shadow-lg shadow-khmer-primary/20">
+                VS
+              </span>
+              <span className="hidden sm:block">វិសុត SEM</span>
             </a>
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-2 rounded-full border border-border/60 bg-background/70 p-1.5 shadow-sm backdrop-blur">
             <button
               onClick={() => scrollToSection("hero")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               ទំព័រដើម
             </button>
             <button
               onClick={() => scrollToSection("about")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               អំពីខ្ញុំ
             </button>
             <button
               onClick={() => scrollToSection("projects")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               គម្រោង
             </button>
             <button
               onClick={() => scrollToSection("skills")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               ជំនាញ
             </button>
             <button
               onClick={() => scrollToSection("testimonials")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               មតិយោបល់
             </button>
             <button
               onClick={() => scrollToSection("contact")}
-              className="text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary link-underline"
+              className="rounded-full px-4 py-2 text-sm text-foreground transition-colors hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
             >
               ទំនាក់ទំនង
             </button>
@@ -116,42 +118,42 @@ const Navbar = () => {
           isOpen
             ? "max-h-96 opacity-100 visible"
             : "max-h-0 opacity-0 invisible"
-        } transition-all duration-300 overflow-hidden bg-background dark:bg-slate-900`}
+        } transition-all duration-300 overflow-hidden rounded-b-3xl border-x border-b border-white/40 bg-white/85 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/85`}
       >
-        <div className="container mx-auto px-4 py-4 flex flex-col space-y-4">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4">
           <button
             onClick={() => scrollToSection("hero")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             ទំព័រដើម
           </button>
           <button
             onClick={() => scrollToSection("about")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             អំពីខ្ញុំ
           </button>
           <button
             onClick={() => scrollToSection("projects")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             គម្រោង
           </button>
           <button
             onClick={() => scrollToSection("skills")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             ជំនាញ
           </button>
           <button
             onClick={() => scrollToSection("testimonials")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             មតិយោបល់
           </button>
           <button
             onClick={() => scrollToSection("contact")}
-            className="py-2 text-foreground hover:text-khmer-primary dark:hover:text-khmer-secondary text-left"
+            className="rounded-2xl px-4 py-3 text-left text-foreground hover:bg-khmer-primary/10 hover:text-khmer-primary dark:hover:bg-khmer-secondary/10 dark:hover:text-khmer-secondary"
           >
             ទំនាក់ទំនង
           </button>

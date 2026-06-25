@@ -69,14 +69,19 @@ const TestimonialsSection = () => {
           មតិយោបល់
         </h2>
 
+        <p className="section-copy mb-12">
+          មតិយោបល់ខាងក្រោមបង្ហាញពីរបៀបធ្វើការរបស់ខ្ញុំ ទាំងការយកចិត្តទុកដាក់លើ
+          លទ្ធផល ភាពច្បាស់លាស់ និងការទំនាក់ទំនងជាមួយក្រុម។
+        </p>
+
         <div className="max-w-5xl mx-auto">
-          <div className="relative">
+          <div className="surface-panel relative overflow-hidden p-4 md:p-6">
             {/* Navigation Buttons */}
-            <div className="absolute inset-y-0 left-0 flex items-center z-10">
+            <div className="absolute inset-y-0 left-2 flex items-center z-10">
               <Button
                 variant="ghost"
                 size="icon"
-                className="rounded-full bg-white/80 dark:bg-slate-900/80 shadow-md hover:bg-white dark:hover:bg-slate-800"
+                className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
                 onClick={prevSlide}
                 aria-label="មតិមុន"
               >
@@ -84,11 +89,11 @@ const TestimonialsSection = () => {
               </Button>
             </div>
 
-            <div className="absolute inset-y-0 right-0 flex items-center z-10">
+            <div className="absolute inset-y-0 right-2 flex items-center z-10">
               <Button
                 variant="ghost"
                 size="icon"
-                className="rounded-full bg-white/80 dark:bg-slate-900/80 shadow-md hover:bg-white dark:hover:bg-slate-800"
+                className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
                 onClick={nextSlide}
                 aria-label="មតិបន្ទាប់"
               >
@@ -97,7 +102,7 @@ const TestimonialsSection = () => {
             </div>
 
             {/* Testimonial Cards */}
-            <div className="overflow-hidden py-10">
+            <div className="overflow-hidden py-8 md:py-10">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {currentTestimonials.map((index, i) => (
                   <div

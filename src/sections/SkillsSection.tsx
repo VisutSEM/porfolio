@@ -28,7 +28,7 @@ const otherSkills = [
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-20 bg-slate-50 dark:bg-slate-900/50">
+    <section id="skills" className="py-20">
       <div className="container-custom">
         <h2 className="section-heading">
           <span className="inline-block">
@@ -37,14 +37,15 @@ const SkillsSection = () => {
           ជំនាញ
         </h2>
 
-        <div className="max-w-4xl mx-auto">
-          <p className="text-center text-muted-foreground mb-12">
-            ទាំងនេះគឺជាជំនាញសំខាន់ៗរបស់ខ្ញុំ។ ខ្ញុំតែងតែរៀនសូត្រនូវបច្ចេកវិទ្យាថ្មីៗជានិច្ច ដើម្បីឱ្យក្លាយជាអ្នកអភិវឌ្ឍន៍កាន់តែប្រសើរ។
-          </p>
+        <p className="section-copy mb-12">
+          ខ្ញុំចូលចិត្តបង្កើតកំណត់ស្តង់ដារដែលអាចបន្តកើនឡើងបាន។ ជំនាញទាំងនេះគឺជា
+          ឧបករណ៍ដែលខ្ញុំប្រើសម្រាប់សាងសង់ app ដែលមានប្រសិទ្ធភាព និងស្អាត។
+        </p>
 
+        <div className="max-w-4xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             {/* Frontend Skills */}
-            <Card className="shadow-md border-primary/10">
+            <Card className="surface-panel border-primary/10">
               <CardContent className="pt-6">
                 <h3 className="text-xl font-bold mb-6 text-center">
                   <span className="inline-block bg-khmer-primary/10 dark:bg-khmer-secondary/20 text-khmer-primary dark:text-khmer-secondary p-2 rounded-lg mb-2">
@@ -65,7 +66,7 @@ const SkillsSection = () => {
             </Card>
 
             {/* Backend Skills */}
-            <Card className="shadow-md border-primary/10">
+            <Card className="surface-panel border-primary/10">
               <CardContent className="pt-6">
                 <h3 className="text-xl font-bold mb-6 text-center">
                   <span className="inline-block bg-khmer-primary/10 dark:bg-khmer-secondary/20 text-khmer-primary dark:text-khmer-secondary p-2 rounded-lg mb-2">
@@ -86,7 +87,7 @@ const SkillsSection = () => {
             </Card>
 
             {/* Other Skills */}
-            <Card className="shadow-md border-primary/10">
+            <Card className="surface-panel border-primary/10">
               <CardContent className="pt-6">
                 <h3 className="text-xl font-bold mb-6 text-center">
                   <span className="inline-block bg-khmer-primary/10 dark:bg-khmer-secondary/20 text-khmer-primary dark:text-khmer-secondary p-2 rounded-lg mb-2">

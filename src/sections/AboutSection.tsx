@@ -38,7 +38,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section id="about" className="py-20 bg-slate-50 dark:bg-slate-900/50">
+    <section id="about" className="py-20">
       <div className="container-custom">
         <h2 className="section-heading">
           <span className="inline-block">
@@ -47,25 +47,31 @@ const AboutSection = () => {
           អំពីខ្ញុំ
         </h2>
 
+        <p className="section-copy mb-12">
+          ខ្ញុំជាសិស្សផ្នែក Software Development ដែលកំពុងបង្កើតជំនាញលើ mobile,
+          web និង backend ដោយចូលចិត្តបំលែងគំនិតឲ្យក្លាយជាផលិតផលដែលប្រើបានពិត។
+        </p>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           {/* Profile Image */}
           <div className="lg:col-span-1">
             <div className="relative mx-auto max-w-xs">
-              <div className="w-full h-64 md:h-80 relative z-10">
+              <div className="surface-panel w-full h-72 md:h-84 relative z-10 p-4">
                 <img
                   src="https://scontent.fpnh10-1.fna.fbcdn.net/v/t39.30808-1/698372280_1928128917906057_6415649707881003257_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x2048&ctp=s200x200&_nc_cat=106&ccb=1-7&_nc_sid=e99d92&_nc_eui2=AeE2HnNQgJs0EsWLH0hXAn5QsB_rkMA1BtCwH-uQwDUG0CFpIUVvMAvW1FiZV3msVRvJDW2x-bZ3fesP8JieJCNU&_nc_ohc=UzoZPVod3hMQ7kNvwEpGfi4&_nc_oc=AdoxQ0vz8UouvDwyqjKXGfd5nFOja7eepki0-0CYzv96tvo5hN_sSFm_Bk2SEPAA4zc&_nc_zt=24&_nc_ht=scontent.fpnh10-1.fna&_nc_gid=RTg3CQPSvgcR6z5F39oR6g&_nc_ss=7b2a8&oh=00_Af8jEZoPHJnsIehIPMN5XnE32koNNoCMGEZY6rir811IoA&oe=6A42D437"
                   alt="រូបថតផលប័ត្រ"
-                  className="w-full h-full object-cover rounded-lg shadow-lg"
+                  className="w-full h-full object-cover rounded-[1.75rem]"
                 />
               </div>
               {/* Decorative Elements */}
-              <div className="absolute -top-3 -right-3 w-full h-full border-4 border-khmer-primary dark:border-khmer-secondary rounded-lg z-0"></div>
-              <div className="absolute -bottom-3 -left-3 w-24 h-24 bg-khmer-accent dark:bg-khmer-accent/80 rounded-lg z-0"></div>
+              <div className="absolute -top-4 -right-4 w-full h-full border border-khmer-primary/30 dark:border-khmer-secondary/30 rounded-[1.75rem] z-0"></div>
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-br from-khmer-accent to-khmer-secondary rounded-[1.5rem] z-0 blur-[1px]"></div>
             </div>
           </div>
 
           {/* About Content */}
           <div className="lg:col-span-2">
+            <div className="surface-panel p-6 md:p-8">
             <h3 className="text-2xl font-bold mb-4">
               ជម្រាបសួរ! ខ្ញុំឈ្មោះ{" "}
               <span className="text-khmer-primary dark:text-khmer-secondary">
@@ -122,12 +128,13 @@ const AboutSection = () => {
             {/* CV Button */}
             <Button
               asChild
-              className="bg-khmer-primary hover:bg-khmer-primary/90 text-white dark:bg-khmer-secondary dark:hover:bg-khmer-secondary/90"
+              className="bg-gradient-to-r from-khmer-primary to-khmer-secondary text-white shadow-lg shadow-khmer-primary/20 hover:shadow-xl hover:shadow-khmer-primary/25"
             >
               <a href="/myCV.pdf" download="Sem-Visut-CV.pdf">
                 <FileDown className="mr-2 h-4 w-4" /> ទាញយក CV
               </a>
             </Button>
+            </div>
           </div>
         </div>
       </div>

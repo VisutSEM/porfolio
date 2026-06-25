@@ -29,7 +29,7 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-slate-50 dark:bg-slate-900/50">
+    <section id="contact" className="py-20">
       <div className="container-custom">
         <h2 className="section-heading">
           <span className="inline-block">
@@ -38,10 +38,15 @@ const ContactSection = () => {
           ទំនាក់ទំនង
         </h2>
 
+        <p className="section-copy mb-12">
+          ប្រសិនបើអ្នកមានគម្រោង, opportunity ឬគំនិតដែលចង់សាកល្បង ខ្ញុំនឹងរីករាយ
+          ក្នុងការស្តាប់ និងឆ្លើយតបវិញ។
+        </p>
+
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 max-w-5xl mx-auto">
           {/* Contact Info */}
           <div className="lg:col-span-2 space-y-6">
-            <Card>
+            <Card className="surface-panel">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold mb-4">ព័ត៌មានទំនាក់ទំនង</h3>
                 <div className="space-y-4">
@@ -99,7 +104,7 @@ const ContactSection = () => {
 
           {/* Contact Form */}
           <div className="lg:col-span-3">
-            <Card>
+            <Card className="surface-panel">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold mb-4">ផ្ញើសារមកខ្ញុំ</h3>
                 <div className="space-y-4">
@@ -142,7 +147,7 @@ const ContactSection = () => {
                   </div>
                   
                   <Button
-                    className="w-full bg-khmer-primary hover:bg-khmer-primary/90 text-white dark:bg-khmer-secondary dark:hover:bg-khmer-secondary/90"
+                    className="w-full bg-gradient-to-r from-khmer-primary to-khmer-secondary text-white shadow-lg shadow-khmer-primary/20 hover:shadow-xl hover:shadow-khmer-primary/25"
                     onClick={handleSubmit}
                     disabled={isSubmitting}
                   >
