@@ -212,4 +212,30 @@ class PortfolioApiTest extends TestCase
             ->assertJsonPath('languages.0.name', 'Dart')
             ->assertJsonPath('technologies.0.name', 'Flutter');
     }
+
+    public function test_contact_form_can_deliver_email_via_resend_https_api(): void
+    {
+        $this->seed(PortfolioSeeder::class);
+        config([
+            'mail.to.address' => 'svisut123@gmail.com',
+            'services.resend.key' => 're_test_key_123',
+        ]);
+
+        Http::fake([
+            'https://api.resend.com/emails' => Http::response(['id' => 'email_123'], 200),
+        ]);
+
+        $this->postJson('/api/contact', [
+            'name' => 'Visut Tester',
+            'email' => 'visitor@example.com',
+            'message' => 'Testing Resend HTTPS delivery on Render Free tier.',
+        ])->assertCreated()
+            ->assertJsonPath('mail_sent', true);
+
+        Http::assertSent(function ($request) {
+            return $request->url() === 'https://api.resend.com/emails'
+                && $request['to'] === ['svisut123@gmail.com']
+                && $request['reply_to'] === 'visitor@example.com';
+        });
+    }
 }

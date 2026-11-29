@@ -8,6 +8,7 @@ use App\Models\ContactMessage;
 use App\Models\Profile;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 
@@ -40,11 +41,19 @@ class ContactMessageController extends Controller
         $mailSent = false;
 
         if ($recipient) {
-            try {
-                Mail::to($recipient)->send(new ContactMessageReceived($contactMessage));
-                $mailSent = true;
-            } catch (\Throwable $e) {
-                Log::warning('Failed to send contact notification email: ' . $e->getMessage());
+            $resendKey = config('services.resend.key');
+
+            if (filled($resendKey)) {
+                $mailSent = $this->sendViaResend((string) $resendKey, (string) $recipient, $contactMessage);
+            } else {
+                try {
+                    Mail::to($recipient)->send(new ContactMessageReceived($contactMessage));
+                    $mailSent = true;
+                } catch (\Throwable $e) {
+                    $error = 'Failed to send contact notification email: ' . $e->getMessage();
+                    Log::warning($error);
+                    error_log($error);
+                }
             }
         }
 
@@ -73,5 +82,38 @@ class ContactMessageController extends Controller
         $contactMessage->delete();
 
         return response()->json(['message' => 'Contact message deleted successfully.']);
+    }
+
+    private function sendViaResend(string $apiKey, string $recipient, ContactMessage $contactMessage): bool
+    {
+        try {
+            $from = (string) config('services.resend.from', 'Visut Portfolio <onboarding@resend.dev>');
+            $html = view('emails.contact-message', ['contactMessage' => $contactMessage])->render();
+
+            $response = Http::withToken($apiKey)
+                ->acceptJson()
+                ->timeout(10)
+                ->post('https://api.resend.com/emails', [
+                    'from' => $from,
+                    'to' => [$recipient],
+                    'reply_to' => $contactMessage->email,
+                    'subject' => 'New Portfolio Contact Message from ' . $contactMessage->name,
+                    'html' => $html,
+                ]);
+
+            if ($response->successful()) {
+                return true;
+            }
+
+            $error = 'Resend API failed (' . $response->status() . '): ' . $response->body();
+            Log::warning($error);
+            error_log($error);
+        } catch (\Throwable $e) {
+            $error = 'Failed to send via Resend API: ' . $e->getMessage();
+            Log::warning($error);
+            error_log($error);
+        }
+
+        return false;
     }
 }
