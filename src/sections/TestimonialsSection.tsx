@@ -1,63 +1,110 @@
-
-import { useState, useEffect } from "react";
+import { FormEvent, useState, useEffect, useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import TestimonialCard from "@/components/TestimonialCard";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, MessageSquare } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { ChevronLeft, ChevronRight, MessageSquare, Send } from "lucide-react";
+import { toast } from "@/hooks/use-toast";
+import { ApiValidationError, submitTestimonial } from "@/lib/api";
+import { TestimonialItem } from "@/types/portfolio";
 
-const testimonials = [
-  {
-    id: 1,
-    name: "Visut",
-    role: "នាយកក្រុមហ៊ុនបច្ចេកវិទ្យា",
-    testimonial: "ការងាររបស់ វិសុត ពិតជាអស្ចារ្យ និងប្រកបដោយវិជ្ជាជីវៈ។ គាត់មានសមត្ថភាពក្នុងការបង្កើតកម្មវិធីដែលឆ្លើយតបទៅនឹងតម្រូវការអតិថិជន និងប្រើប្រាស់បច្ចេកវិទ្យាថ្មីៗបានយ៉ាងល្អ។",
-    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/497805419_1620081888710763_1626677480553175807_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=TGwdbtQI8vsQ7kNvwESgf0V&_nc_oc=AdnoLqseU2dVNXONJ5l3eByfv0CDbkbRTU8L4N13j-_eA3sn16u3GFILfCgUXyqiOpA&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=ULET2u_pyjsa8AmyAfVGvQ&oh=00_AfLFSiVckdzoCe1EHuWHziozljM1GGnhJCPWiUec-IJWWQ&oe=6833E722",
-  },
-  {
-    id: 2,
-    name: "Seav Heng",
-    role: "នាយិកាផ្នែកទីផ្សារ",
-    testimonial: "ខ្ញុំបានធ្វើការជាមួយ វិសុត លើគម្រោងគេហទំព័ររបស់យើង។ គាត់មានការយល់ដឹងយ៉ាងច្បាស់ពីតម្រូវការអាជីវកម្ម និងអាចបកប្រែទៅជាកម្មវិធីដែលមានគុណភាព។",
-    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/497541440_122126209022818602_8183801760002669632_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=7DSK1cmdzpQQ7kNvwGFul5-&_nc_oc=AdmNndqCqu1QMh1og5V1DC2SAn1zkwstNezEgwW-VaJYiy-Pdr6GlduCUykXJrEzVuE&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=GHV3fUBXv2EDOD1QVhSIOg&oh=00_AfIEmzzFxzjtiqsMIKbWTazlBehjKddhvVW9bmIgA6fX1g&oe=6833B920",
-  },
-  {
-    id: 3,
-    name: "Hak Mouyshang",
-    role: "អ្នករចនា UI/UX",
-    testimonial: "ខ្ញុំពេញចិត្តនឹងការធ្វើការជាមួយ​ វិសុត ណាស់។ គាត់មានការយល់ដឹងយ៉ាងជ្រាលជ្រៅពីបទពិសោធន៍អ្នកប្រើប្រាស់ និងអាចបង្កើតអន្តរកម្មដែលប្រើប្រាស់ងាយស្រួល។",
-    image: "https://scontent.fpnh11-1.fna.fbcdn.net/v/t39.30808-6/486782642_1705534710362570_299244655913855834_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=T1YNLgxpeCoQ7kNvwGlwjpe&_nc_oc=Adk56M0KaGE0sKXV_ZnT-QoQipD0yTicwnKwracW-ChQ-XWcRxWIiLOgfPT_TnQZThA&_nc_zt=23&_nc_ht=scontent.fpnh11-1.fna&_nc_gid=q1EgoXRqyL8eEFCjH1hzKQ&oh=00_AfJXIw1yhn_P7wz3qRMYyzK5r9-AzauuN7hO5bxIXpsy2g&oe=6833B6CC",
-  },
-  {
-    id: 4,
-    name: "Meng Hai",
-    role: "នាយកគ្រប់គ្រងគម្រោង",
-    testimonial: "វិសុត គឺជាអ្នកអភិវឌ្ឍន៍លំដាប់កំពូល។ គាត់អាចដោះស្រាយបញ្ហាស្មុគស្មាញ និងធ្វើការងារបានសម្រេចតាមពេលវេលាកំណត់ជានិច្ច។",
-    image: "https://scontent.fpnh11-2.fna.fbcdn.net/v/t39.30808-6/489905217_589506164150377_7587723342327902456_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=oj8voL7G290Q7kNvwHbfTF5&_nc_oc=AdlIWhpCVmEGEsEnJu5vyqaCtNIFm-6_D5drYxUNdEQDkUv7Coq8aUSy6xY4V_tjfg0&_nc_zt=23&_nc_ht=scontent.fpnh11-2.fna&_nc_gid=EpccNjH7ZgB36deaNFomwg&oh=00_AfKss_8RwRFcovvSLc7cs1aporKtZH_RZT3-niDaeb_hEQ&oe=6833E354",
-  },
-];
+interface TestimonialsSectionProps {
+  testimonials: TestimonialItem[];
+}
 
-const TestimonialsSection = () => {
-  const [currentTestimonials, setCurrentTestimonials] = useState<number[]>([0, 1, 2]);
+const TestimonialsSection = ({ testimonials }: TestimonialsSectionProps) => {
+  const queryClient = useQueryClient();
+  const count = testimonials.length;
+  const visibleCount = Math.min(3, count);
+  const [startIndex, setStartIndex] = useState(0);
 
-  const nextSlide = () => {
-    setCurrentTestimonials((prev) => 
-      prev.map((index) => (index + 1) % testimonials.length)
-    );
-  };
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("");
+  const [comment, setComment] = useState("");
+  const [errors, setErrors] = useState<Record<string, string[]>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const prevSlide = () => {
-    setCurrentTestimonials((prev) =>
-      prev.map((index) => (index - 1 + testimonials.length) % testimonials.length)
-    );
-  };
-
-  // Auto-slide effect
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 6000);
+    if (startIndex >= count && count > 0) {
+      setStartIndex(0);
+    }
+  }, [count, startIndex]);
 
+  const nextSlide = useCallback(() => {
+    if (count <= 3) return;
+    setStartIndex((prev) => (prev + 1) % count);
+  }, [count]);
+
+  const prevSlide = useCallback(() => {
+    if (count <= 3) return;
+    setStartIndex((prev) => (prev - 1 + count) % count);
+  }, [count]);
+
+  // Auto-slide only when there are more than 3 comments
+  useEffect(() => {
+    if (count <= 3) return;
+    const interval = setInterval(nextSlide, 6000);
     return () => clearInterval(interval);
-  }, []);
+  }, [count, nextSlide]);
+
+  const visibleIndices = Array.from(
+    { length: visibleCount },
+    (_, offset) => (startIndex + offset) % count
+  );
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    setErrors({});
+    setIsSubmitting(true);
+
+    try {
+      await submitTestimonial({
+        name: name.trim(),
+        email: email.trim(),
+        role: role.trim() || undefined,
+        testimonial: comment.trim(),
+      });
+
+      await queryClient.invalidateQueries({ queryKey: ["portfolio"] });
+
+      toast({
+        title: "អរគុណសម្រាប់មតិយោបល់!",
+        description: "មតិយោបល់របស់អ្នកត្រូវបានរក្សាទុក និងបង្ហាញរួចរាល់។",
+      });
+
+      setName("");
+      setEmail("");
+      setRole("");
+      setComment("");
+      setStartIndex(0);
+    } catch (error) {
+      if (error instanceof ApiValidationError) {
+        setErrors(error.errors);
+        toast({
+          variant: "destructive",
+          title: "សូមពិនិត្យព័ត៌មាន",
+          description: error.message,
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "មិនអាចផ្ញើមតិយោបល់បានទេ",
+          description: "សូមពិនិត្យការតភ្ជាប់ទៅ Laravel backend ហើយព្យាយាមម្តងទៀត។",
+        });
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const gridClass =
+    visibleCount === 1
+      ? "grid grid-cols-1 max-w-md mx-auto gap-6"
+      : visibleCount === 2
+        ? "grid grid-cols-1 md:grid-cols-2 max-w-3xl mx-auto gap-6"
+        : "grid grid-cols-1 md:grid-cols-3 gap-6";
 
   return (
     <section id="testimonials" className="py-20">
@@ -70,81 +117,181 @@ const TestimonialsSection = () => {
         </h2>
 
         <p className="section-copy mb-12">
-          មតិយោបល់ខាងក្រោមបង្ហាញពីរបៀបធ្វើការរបស់ខ្ញុំ ទាំងការយកចិត្តទុកដាក់លើ
-          លទ្ធផល ភាពច្បាស់លាស់ និងការទំនាក់ទំនងជាមួយក្រុម។
+          មតិយោបល់ពិតពីអ្នកទស្សនា និងអ្នកសហការ។ អ្នកអាចបញ្ចេញមតិយោបល់ដោយបំពេញឈ្មោះ
+          និងអ៊ីមែលខាងក្រោម (អ៊ីមែលមិនត្រូវបានបង្ហាញជាសាធារណៈទេ)។
         </p>
 
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl mx-auto space-y-8">
+          {/* Comments Display */}
           <div className="surface-panel relative overflow-hidden p-4 md:p-6">
-            {/* Navigation Buttons */}
-            <div className="absolute inset-y-0 left-2 flex items-center z-10">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
-                onClick={prevSlide}
-                aria-label="មតិមុន"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </Button>
-            </div>
-
-            <div className="absolute inset-y-0 right-2 flex items-center z-10">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
-                onClick={nextSlide}
-                aria-label="មតិបន្ទាប់"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </Button>
-            </div>
-
-            {/* Testimonial Cards */}
-            <div className="overflow-hidden py-8 md:py-10">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {currentTestimonials.map((index, i) => (
-                  <div
-                    key={testimonials[index].id}
-                    className="transition-all duration-500 transform"
-                  >
-                    <TestimonialCard
-                      name={testimonials[index].name}
-                      role={testimonials[index].role}
-                      testimonial={testimonials[index].testimonial}
-                      image={testimonials[index].image}
-                    />
-                  </div>
-                ))}
+            {count === 0 ? (
+              <div className="py-12 text-center text-muted-foreground">
+                មិនទាន់មានមតិយោបល់នៅឡើយទេ។ ក្លាយជាអ្នកដំបូងដែលបញ្ចេញមតិយោបល់ខាងក្រោម!
               </div>
-            </div>
+            ) : (
+              <>
+                {count > 3 && (
+                  <>
+                    <div className="absolute inset-y-0 left-2 flex items-center z-10">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
+                        onClick={prevSlide}
+                        aria-label="មតិមុន"
+                      >
+                        <ChevronLeft className="h-6 w-6" />
+                      </Button>
+                    </div>
 
-            {/* Dots Indicator */}
-            <div className="flex justify-center mt-6">
-              {testimonials.map((_, index) => {
-                const isActive = currentTestimonials.includes(index);
-                return (
-                  <button
-                    key={index}
-                    className={`w-2 h-2 rounded-full mx-1 transition-colors ${
-                      isActive
-                        ? "bg-khmer-primary dark:bg-khmer-secondary"
-                        : "bg-gray-300 dark:bg-gray-600"
-                    }`}
-                    onClick={() => {
-                      const baseIndex = index - (index % 3);
-                      setCurrentTestimonials([
-                        baseIndex % testimonials.length,
-                        (baseIndex + 1) % testimonials.length,
-                        (baseIndex + 2) % testimonials.length,
-                      ]);
-                    }}
-                    aria-label={`មតិទី ${index + 1}`}
-                  ></button>
-                );
-              })}
-            </div>
+                    <div className="absolute inset-y-0 right-2 flex items-center z-10">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="rounded-full bg-white/90 shadow-md backdrop-blur hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800"
+                        onClick={nextSlide}
+                        aria-label="មតិបន្ទាប់"
+                      >
+                        <ChevronRight className="h-6 w-6" />
+                      </Button>
+                    </div>
+                  </>
+                )}
+
+                <div className="overflow-hidden py-6 md:py-8">
+                  <div className={gridClass}>
+                    {visibleIndices.map((index) => {
+                      const item = testimonials[index];
+                      return (
+                        <div
+                          key={item.id}
+                          className="transition-all duration-500 transform"
+                        >
+                          <TestimonialCard
+                            name={item.name}
+                            role={item.role}
+                            testimonial={item.testimonial}
+                            image={item.image ?? undefined}
+                            className="h-full"
+                          />
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {count > 3 && (
+                  <div className="flex justify-center mt-4">
+                    {testimonials.map((item, index) => {
+                      const isActive = visibleIndices.includes(index);
+                      return (
+                        <button
+                          key={item.id}
+                          className={`w-2 h-2 rounded-full mx-1 transition-colors ${
+                            isActive
+                              ? "bg-khmer-primary dark:bg-khmer-secondary"
+                              : "bg-gray-300 dark:bg-gray-600"
+                          }`}
+                          onClick={() => setStartIndex(index)}
+                          aria-label={`មតិទី ${index + 1}`}
+                        ></button>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Add Comment Form */}
+          <div className="surface-panel p-6 md:p-8 max-w-3xl mx-auto">
+            <h3 className="text-xl font-bold mb-2">បញ្ចេញមតិយោបល់</h3>
+            <p className="text-sm text-muted-foreground mb-5">
+              សូមបញ្ចូលឈ្មោះ និងអ៊ីមែលរបស់អ្នក ដើម្បីផ្ញើមតិយោបល់មកកាន់គេហទំព័រ។
+            </p>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="comment-name" className="block text-sm font-medium mb-1">
+                    ឈ្មោះ *
+                  </label>
+                  <Input
+                    id="comment-name"
+                    required
+                    placeholder="ឈ្មោះរបស់អ្នក"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                  {errors.name && (
+                    <p className="mt-1 text-xs text-destructive">{errors.name[0]}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label htmlFor="comment-email" className="block text-sm font-medium mb-1">
+                    អ៊ីមែល *
+                  </label>
+                  <Input
+                    id="comment-email"
+                    type="email"
+                    required
+                    placeholder="example@domain.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-xs text-destructive">{errors.email[0]}</p>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="comment-role" className="block text-sm font-medium mb-1">
+                  តួនាទី ឬ ក្រុមហ៊ុន (ស្រេចចិត្ត)
+                </label>
+                <Input
+                  id="comment-role"
+                  placeholder="ឧ. Developer, Designer ឬ និស្សិត"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                />
+                {errors.role && (
+                  <p className="mt-1 text-xs text-destructive">{errors.role[0]}</p>
+                )}
+              </div>
+
+              <div>
+                <label htmlFor="comment-body" className="block text-sm font-medium mb-1">
+                  មតិយោបល់ *
+                </label>
+                <Textarea
+                  id="comment-body"
+                  required
+                  rows={4}
+                  placeholder="សរសេរមតិយោបល់របស់អ្នកនៅទីនេះ..."
+                  value={comment}
+                  onChange={(e) => setComment(e.target.value)}
+                />
+                {errors.testimonial && (
+                  <p className="mt-1 text-xs text-destructive">{errors.testimonial[0]}</p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto bg-gradient-to-r from-khmer-primary to-khmer-secondary text-white shadow-lg shadow-khmer-primary/20 hover:shadow-xl hover:shadow-khmer-primary/25"
+              >
+                {isSubmitting ? (
+                  "កំពុងផ្ញើ..."
+                ) : (
+                  <>
+                    <Send className="mr-2 h-4 w-4" /> ផ្ញើមតិយោបល់
+                  </>
+                )}
+              </Button>
+            </form>
           </div>
         </div>
       </div>

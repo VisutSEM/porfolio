@@ -1,8 +1,21 @@
-
 import { Github, Linkedin, Twitter, ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SocialLinks } from "@/types/portfolio";
 
-const Footer = () => {
+interface FooterProps {
+  socialLinks?: SocialLinks;
+  copyrightName?: string;
+}
+
+const Footer = ({
+  socialLinks = {
+    github: "https://github.com/VisutSEM",
+    linkedin:
+      "https://www.linkedin.com/in/sem-visut-3960b3275?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app",
+    twitter: "https://x.com/thesut4u?s=21",
+  },
+  copyrightName = "វិសុត​កូដ",
+}: FooterProps) => {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -18,38 +31,44 @@ const Footer = () => {
         <div className="flex flex-col items-center">
           {/* Social Media Links */}
           <div className="flex space-x-4 mb-6">
-            <a
-              href="https://github.com/VisutSEM"
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground hover:text-khmer-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={20} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sem-visut-3960b3275?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground hover:text-khmer-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={20} />
-            </a>
-            <a
-              href="https://x.com/thesut4u?s=21"
-              target="_blank"
-              rel="noreferrer"
-              className="text-muted-foreground hover:text-khmer-primary transition-colors"
-              aria-label="Twitter"
-            >
-              <Twitter size={20} />
-            </a>
+            {socialLinks.github && (
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground hover:text-khmer-primary transition-colors"
+                aria-label="GitHub"
+              >
+                <Github size={20} />
+              </a>
+            )}
+            {socialLinks.linkedin && (
+              <a
+                href={socialLinks.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground hover:text-khmer-primary transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={20} />
+              </a>
+            )}
+            {socialLinks.twitter && (
+              <a
+                href={socialLinks.twitter}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground hover:text-khmer-primary transition-colors"
+                aria-label="Twitter"
+              >
+                <Twitter size={20} />
+              </a>
+            )}
           </div>
 
           {/* Copyright */}
           <p className="text-sm text-center text-muted-foreground mb-6">
-            &copy; {currentYear} វិសុត​កូដ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            &copy; {currentYear} {copyrightName}។ រក្សាសិទ្ធិគ្រប់យ៉ាង។
           </p>
 
           {/* Back to Top Button */}

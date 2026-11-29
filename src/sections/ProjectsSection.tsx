@@ -1,87 +1,52 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import ProjectCard from "@/components/ProjectCard";
-import { Book, Folder } from "lucide-react";
+import GitHubContributions from "@/components/GitHubContributions";
+import { Book, Folder, Github } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ProjectItem } from "@/types/portfolio";
 
-const projects = [
-  {
-    id: 1,
-    title: "កម្មវិធីផ្ទាល់ខ្លួន",
-    description: "កម្មវិធីផ្ទាល់ខ្លួនដើម្បីតាមដានសុខភាព និងការហាត់ប្រាណប្រចាំថ្ងៃ។",
-    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
-    technologies: ["React Native", "Firebase", "Expo"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "mobile",
-  },
-  {
-    id: 2,
-    title: "គេហទំព័រពាណិជ្ជកម្ម",
-    description: "គេហទំព័រសម្រាប់ហាងលក់ផលិតផលកសិផល និងអាហារសរីរាង្គ។",
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475",
-    technologies: ["Next.js", "Tailwind CSS", "Stripe"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "web",
-  },
-  {
-    id: 3,
-    title: "API សេវាកម្ម",
-    description: "បង្កើត REST API សម្រាប់ការគ្រប់គ្រងការបញ្ជាទិញតាមអនឡាញ។",
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6",
-    technologies: ["Node.js", "Express", "MongoDB"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "backend",
-  },
-  {
-    id: 4,
-    title: "គម្រោងអភិវឌ្ឍន៍ធ្វើកសិកម្ម",
-    description: "កម្មវិធីត្រួតពិនិត្យស្ថានភាពដីនិងការដាំដុះ ប្រើឧបករណ៍ IoT។",
-    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d",
-    technologies: ["Python", "Raspberry Pi", "TensorFlow"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "other",
-  },
-  {
-    id: 5,
-    title: "កម្មវិធីសិក្សា",
-    description: "កម្មវិធីរៀនភាសាខ្មែរសម្រាប់ជនបរទេស ដែលប្រើបច្ចេកវិទ្យា AI។",
-    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158",
-    technologies: ["Flutter", "Firebase", "NLP"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "mobile",
-  },
-  {
-    id: 6,
-    title: "រូបូតជជែកកម្សាន្ត",
-    description: "រូបូតឆ្លើយឆ្លងសំណួរចម្លើយព័ត៌មានទូទៅដោយប្រើ AI។",
-    image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e",
-    technologies: ["JavaScript", "OpenAI", "NLP"],
-    demoLink: "https://example.com",
-    repoLink: "https://github.com",
-    category: "web",
-  },
-];
+interface ProjectsSectionProps {
+  projects: ProjectItem[];
+  githubUrl?: string;
+}
 
 const categories = [
   { value: "all", label: "ទាំងអស់" },
-  { value: "web", label: "គេហទំព័រ" },
   { value: "mobile", label: "ទូរស័ព្ទ" },
+  { value: "web", label: "គេហទំព័រ" },
   { value: "backend", label: "ប្រព័ន្ធក្រោយ" },
-  { value: "other", label: "ផ្សេងៗ" },
+  { value: "tool", label: "ឧបករណ៍" },
+  { value: "contributed", label: "រួមចំណែក" },
 ];
 
-const ProjectsSection = () => {
-  const [activeCategory, setActiveCategory] = useState("all");
+const INITIAL_VISIBLE_COUNT = 6;
 
-  const filteredProjects = activeCategory === "all"
-    ? projects
-    : projects.filter(project => project.category === activeCategory);
+const ProjectsSection = ({
+  projects,
+  githubUrl = "https://github.com/VisutSEM?tab=repositories",
+}: ProjectsSectionProps) => {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [showAll, setShowAll] = useState(false);
+
+  const filteredProjects =
+    activeCategory === "all"
+      ? projects
+      : activeCategory === "contributed"
+        ? projects.filter((project) => Boolean(project.is_contribution))
+        : projects.filter((project) => project.category === activeCategory);
+
+  const displayedProjects =
+    activeCategory === "all" && !showAll
+      ? filteredProjects.slice(0, INITIAL_VISIBLE_COUNT)
+      : filteredProjects;
+
+  const handleCategoryChange = (value: string) => {
+    setActiveCategory(value);
+    if (value !== "all") {
+      setShowAll(false);
+    }
+  };
 
   return (
     <section id="projects" className="py-20">
@@ -94,19 +59,19 @@ const ProjectsSection = () => {
         </h2>
 
         <p className="section-copy mb-12">
-          ខាងក្រោមគឺជាគំរូនៃអ្វីដែលខ្ញុំបានស្ថាបនា ដោយចាប់ពី mobile apps ទៅ
-          web platforms និង backend services ដែលផ្តោតលើភាពច្បាស់លាស់ និងភាពងាយប្រើ។
+          ខាងក្រោមគឺជាគម្រោងពិតពី GitHub និងគម្រោងដែលខ្ញុំបានចូលរួមសហការអភិវឌ្ឍ
+          ដោយបែងចែកតាមប្រភេទដូចជា Mobile App, Web, Backend, Tool និងការរួមចំណែក។
         </p>
 
         {/* Category Filter */}
-        <div className="surface-panel mx-auto mb-10 max-w-4xl p-3">
-          <Tabs 
-            defaultValue="all" 
+        <div className="surface-panel mx-auto mb-10 max-w-5xl p-3">
+          <Tabs
+            defaultValue="all"
             value={activeCategory}
-            onValueChange={setActiveCategory}
+            onValueChange={handleCategoryChange}
             className="w-full"
           >
-            <TabsList className="w-full grid grid-cols-2 md:grid-cols-5 h-auto rounded-[1.25rem] bg-transparent p-0">
+            <TabsList className="w-full grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 h-auto rounded-[1.25rem] bg-transparent p-0">
               {categories.map((category) => (
                 <TabsTrigger
                   key={category.value}
@@ -122,27 +87,50 @@ const ProjectsSection = () => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {filteredProjects.map((project) => (
+          {displayedProjects.map((project) => (
             <ProjectCard
               key={project.id}
               title={project.title}
               description={project.description}
               image={project.image}
               technologies={project.technologies}
-              demoLink={project.demoLink}
-              repoLink={project.repoLink}
+              demoLink={project.demo_link ?? undefined}
+              repoLink={project.repo_link ?? undefined}
+              isContribution={Boolean(project.is_contribution)}
               className="h-full"
             />
           ))}
         </div>
 
-        {/* View All Projects Button */}
-        <div className="text-center">
-          <Button variant="outline" className="group border-khmer-primary/20 bg-white/70 backdrop-blur hover:border-khmer-primary/40 hover:bg-khmer-primary/5 dark:bg-slate-950/40">
-            <Folder className="mr-2 h-4 w-4 transition-transform group-hover:rotate-6" />
-            មើលគម្រោងទាំងអស់
+        {/* Action Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          {activeCategory === "all" && filteredProjects.length > INITIAL_VISIBLE_COUNT && (
+            <Button
+              variant="outline"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="group border-khmer-primary/20 bg-white/70 backdrop-blur hover:border-khmer-primary/40 hover:bg-khmer-primary/5 dark:bg-slate-950/40"
+            >
+              <Folder className="mr-2 h-4 w-4 transition-transform group-hover:rotate-6" />
+              {showAll
+                ? "បង្ហាញតិច"
+                : `មើលគម្រោងទាំងអស់ (${filteredProjects.length})`}
+            </Button>
+          )}
+
+          <Button
+            variant="outline"
+            asChild
+            className="group border-khmer-primary/20 bg-white/70 backdrop-blur hover:border-khmer-primary/40 hover:bg-khmer-primary/5 dark:bg-slate-950/40"
+          >
+            <a href={githubUrl} target="_blank" rel="noreferrer">
+              <Github className="mr-2 h-4 w-4" />
+              មើលនៅលើ GitHub
+            </a>
           </Button>
         </div>
+
+        {/* GitHub Contribution Heatmap */}
+        <GitHubContributions />
       </div>
     </section>
   );

@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/sections/HeroSection";
 import AboutSection from "@/sections/AboutSection";
@@ -10,33 +9,36 @@ import ContactSection from "@/sections/ContactSection";
 import Footer from "@/components/Footer";
 import CustomCursor from "@/components/CustomCursor";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { usePortfolio } from "@/hooks/use-portfolio";
+import { fallbackPortfolio } from "@/data/fallbackPortfolio";
 
 const Index = () => {
+  const { data } = usePortfolio();
+  const portfolio = data ?? fallbackPortfolio;
+
   // Add meta tags for SEO
   useEffect(() => {
     document.documentElement.lang = "km";
     document.title = "Visut SEM | Portfolio";
-    
-    // Meta description
+
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
       metaDescription.setAttribute("content", "My Portfolio");
     }
   }, []);
 
-  // Preload essential images
+  // Preload local essential images from frontend/public/assets/images
   useEffect(() => {
     const preloadImages = [
-      "https://images.unsplash.com/photo-1649972904349-6e44c42644a7",
-      "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b",
-      "https://images.unsplash.com/photo-1518770660439-4636190af475",
-    ];
-    
+      portfolio.profile.hero_image,
+      ...portfolio.projects.slice(0, 3).map((project) => project.image),
+    ].filter(Boolean);
+
     preloadImages.forEach((src) => {
       const img = new Image();
       img.src = src;
     });
-  }, []);
+  }, [portfolio.profile.hero_image, portfolio.projects]);
 
   const isMobile = useIsMobile();
 
@@ -52,18 +54,24 @@ const Index = () => {
         {/* Custom cursor (desktop only) */}
         {!isMobile && <CustomCursor />}
 
-        <Navbar />
+        <Navbar
+          brandInitials={portfolio.profile.brand_initials}
+          brandName={portfolio.profile.brand_name}
+        />
 
         <main className="relative">
-          <HeroSection />
-          <AboutSection />
-          <ProjectsSection />
-          <SkillsSection />
-          <TestimonialsSection />
-          <ContactSection />
+          <HeroSection profile={portfolio.profile} />
+          <AboutSection profile={portfolio.profile} />
+          <ProjectsSection projects={portfolio.projects} />
+          <SkillsSection skills={portfolio.skills} />
+          <TestimonialsSection testimonials={portfolio.testimonials} />
+          <ContactSection profile={portfolio.profile} />
         </main>
 
-        <Footer />
+        <Footer
+          socialLinks={portfolio.profile.social_links}
+          copyrightName={portfolio.profile.copyright_name}
+        />
       </div>
     </div>
   );

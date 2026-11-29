@@ -1,31 +1,62 @@
-
-import { useState } from "react";
+import { FormEvent, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { ApiValidationError, submitContact } from "@/lib/api";
+import { PortfolioProfile } from "@/types/portfolio";
 
-const ContactSection = () => {
+interface ContactSectionProps {
+  profile: PortfolioProfile;
+}
+
+const ContactSection = ({ profile }: ContactSectionProps) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Record<string, string[]>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    setErrors({});
     setIsSubmitting(true);
-    // Simulate form submission
-    setTimeout(() => {
+
+    try {
+      await submitContact({
+        name: name.trim(),
+        email: email.trim(),
+        message: message.trim(),
+      });
+
       toast({
         title: "សារត្រូវបានផ្ញើ!",
         description: "អរគុណសម្រាប់ការទំនាក់ទំនងមកខ្ញុំ។ ខ្ញុំនឹងឆ្លើយតបឱ្យបានឆាប់រហ័ស។",
       });
+
       setName("");
       setEmail("");
       setMessage("");
+    } catch (error) {
+      if (error instanceof ApiValidationError) {
+        setErrors(error.errors);
+        toast({
+          variant: "destructive",
+          title: "សូមពិនិត្យព័ត៌មាន",
+          description: error.message,
+        });
+      } else {
+        toast({
+          variant: "destructive",
+          title: "មិនអាចផ្ញើសារបានទេ",
+          description: "សូមពិនិត្យការតភ្ជាប់ទៅ Laravel backend ហើយព្យាយាមម្តងទៀត។",
+        });
+      }
+    } finally {
       setIsSubmitting(false);
-    }, 1000);
+    }
   };
 
   return (
@@ -57,7 +88,7 @@ const ContactSection = () => {
                     <div>
                       <h4 className="font-medium">អ៊ីមែល</h4>
                       <p className="text-sm text-muted-foreground">
-                        svisut123@gmail.com
+                        {profile.email}
                       </p>
                     </div>
                   </div>
@@ -69,7 +100,7 @@ const ContactSection = () => {
                     <div>
                       <h4 className="font-medium">ទូរស័ព្ទ</h4>
                       <p className="text-sm text-muted-foreground">
-                        +855 92 520 833
+                        {profile.phone}
                       </p>
                     </div>
                   </div>
@@ -81,23 +112,25 @@ const ContactSection = () => {
                     <div>
                       <h4 className="font-medium">ទីតាំង</h4>
                       <p className="text-sm text-muted-foreground">
-                        ភ្នំពេញ, កម្ពុជា
+                        {profile.location}
                       </p>
                     </div>
                   </div>
                 </div>
-                
-                <div className="mt-6 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden h-48">
-                  <iframe
-                    title="Map Location"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125323.40247464437!2d104.86030422959547!3d11.578312045673613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109513dc76a6be3%3A0x9c010ee85ab525bb!2sPhnom%20Penh!5e0!3m2!1sen!2skh!4v1682105283842!5m2!1sen!2skh"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen={false}
-                    loading="lazy"
-                  ></iframe>
-                </div>
+
+                {profile.map_embed_url && (
+                  <div className="mt-6 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden h-48">
+                    <iframe
+                      title="Map Location"
+                      src={profile.map_embed_url}
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen={false}
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                )}
               </CardContent>
             </Card>
           </div>
@@ -107,19 +140,23 @@ const ContactSection = () => {
             <Card className="surface-panel">
               <CardContent className="p-6">
                 <h3 className="text-xl font-bold mb-4">ផ្ញើសារមកខ្ញុំ</h3>
-                <div className="space-y-4">
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-1">
                       ឈ្មោះ
                     </label>
                     <Input
                       id="name"
+                      required
                       placeholder="សូមបញ្ចូលឈ្មោះរបស់អ្នក"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />
+                    {errors.name && (
+                      <p className="mt-1 text-xs text-destructive">{errors.name[0]}</p>
+                    )}
                   </div>
-                  
+
                   <div>
                     <label htmlFor="email" className="block text-sm font-medium mb-1">
                       អ៊ីមែល
@@ -127,28 +164,36 @@ const ContactSection = () => {
                     <Input
                       id="email"
                       type="email"
+                      required
                       placeholder="example@domain.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
+                    {errors.email && (
+                      <p className="mt-1 text-xs text-destructive">{errors.email[0]}</p>
+                    )}
                   </div>
-                  
+
                   <div>
                     <label htmlFor="message" className="block text-sm font-medium mb-1">
                       សារ
                     </label>
                     <Textarea
                       id="message"
+                      required
                       placeholder="សរសេរសាររបស់អ្នកនៅទីនេះ..."
                       rows={5}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                     />
+                    {errors.message && (
+                      <p className="mt-1 text-xs text-destructive">{errors.message[0]}</p>
+                    )}
                   </div>
-                  
+
                   <Button
+                    type="submit"
                     className="w-full bg-gradient-to-r from-khmer-primary to-khmer-secondary text-white shadow-lg shadow-khmer-primary/20 hover:shadow-xl hover:shadow-khmer-primary/25"
-                    onClick={handleSubmit}
                     disabled={isSubmitting}
                   >
                     {isSubmitting ? (
@@ -159,7 +204,7 @@ const ContactSection = () => {
                       </>
                     )}
                   </Button>
-                </div>
+                </form>
               </CardContent>
             </Card>
           </div>

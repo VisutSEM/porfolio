@@ -4,7 +4,15 @@ import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 
-const Navbar = () => {
+interface NavbarProps {
+  brandInitials?: string;
+  brandName?: string;
+}
+
+const Navbar = ({
+  brandInitials = "VS",
+  brandName = "វិសុត SEM",
+}: NavbarProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -50,9 +58,9 @@ const Navbar = () => {
           <div className="text-lg md:text-xl font-bold text-khmer-primary dark:text-khmer-secondary">
             <a href="#hero" className="flex items-center space-x-2">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-khmer-primary to-khmer-secondary text-base text-white shadow-lg shadow-khmer-primary/20">
-                VS
+                {brandInitials}
               </span>
-              <span className="hidden sm:block">វិសុត SEM</span>
+              <span className="hidden sm:block">{brandName}</span>
             </a>
           </div>
 

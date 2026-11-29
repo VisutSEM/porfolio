@@ -1,32 +1,14 @@
 import SkillBar from "@/components/SkillBar";
+import GitHubTechAnalytics from "@/components/GitHubTechAnalytics";
 import { Card, CardContent } from "@/components/ui/card";
 import { Code } from "lucide-react";
+import { SkillsGrouped } from "@/types/portfolio";
 
-const frontendSkills = [
-  { name: "Flutter", percentage: 95 },
-  { name: "Dart", percentage: 90 },
-  { name: "React", percentage: 85 },
-  { name: "TypeScript", percentage: 80 },
-  { name: "Tailwind CSS", percentage: 90 },
-];
+interface SkillsSectionProps {
+  skills: SkillsGrouped;
+}
 
-const backendSkills = [
-  { name: "Node.js", percentage: 75 },
-  { name: "Express", percentage: 80 },
-  { name: "PHP", percentage: 65 },
-  { name: "SQL", percentage: 70 },
-  { name: "MongoDB", percentage: 75 },
-];
-
-const otherSkills = [
-  { name: "Git", percentage: 85 },
-  { name: "UI/UX Design", percentage: 75 },
-  { name: "Figma", percentage: 70 },
-  { name: "Python", percentage: 60 },
-  { name: "DevOps", percentage: 55 },
-];
-
-const SkillsSection = () => {
+const SkillsSection = ({ skills }: SkillsSectionProps) => {
   return (
     <section id="skills" className="py-20">
       <div className="container-custom">
@@ -38,13 +20,16 @@ const SkillsSection = () => {
         </h2>
 
         <p className="section-copy mb-12">
-          ខ្ញុំចូលចិត្តបង្កើតកំណត់ស្តង់ដារដែលអាចបន្តកើនឡើងបាន។ ជំនាញទាំងនេះគឺជា
-          ឧបករណ៍ដែលខ្ញុំប្រើសម្រាប់សាងសង់ app ដែលមានប្រសិទ្ធភាព និងស្អាត។
+          ទិន្នន័យវិភាគពី GitHub repositories របស់ខ្ញុំ រួមជាមួយបច្ចេកវិទ្យា និងឧបករណ៍
+          ដែលខ្ញុំប្រើប្រាស់ញឹកញាប់បំផុតក្នុងការសាងសង់ Mobile, Web និង Backend។
         </p>
 
-        <div className="max-w-4xl mx-auto">
+        {/* Live GitHub Tech Stack Analytics */}
+        <GitHubTechAnalytics />
+
+        <div className="max-w-5xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            {/* Frontend Skills */}
+            {/* Frontend & Mobile Skills */}
             <Card className="surface-panel border-primary/10">
               <CardContent className="pt-6">
                 <h3 className="text-xl font-bold mb-6 text-center">
@@ -52,11 +37,11 @@ const SkillsSection = () => {
                     💻
                   </span>
                   <br />
-                  ផ្នែកខាងមុខ (Frontend)
+                  ផ្នែកខាងមុខ &amp; ទូរស័ព្ទ
                 </h3>
-                {frontendSkills.map((skill, index) => (
+                {skills.frontend.map((skill, index) => (
                   <SkillBar
-                    key={skill.name}
+                    key={skill.id}
                     name={skill.name}
                     percentage={skill.percentage}
                     delay={index * 100}
@@ -75,9 +60,9 @@ const SkillsSection = () => {
                   <br />
                   ផ្នែកខាងក្រោយ (Backend)
                 </h3>
-                {backendSkills.map((skill, index) => (
+                {skills.backend.map((skill, index) => (
                   <SkillBar
-                    key={skill.name}
+                    key={skill.id}
                     name={skill.name}
                     percentage={skill.percentage}
                     delay={index * 100 + 500}
@@ -94,11 +79,11 @@ const SkillsSection = () => {
                     🔧
                   </span>
                   <br />
-                  ជំនាញផ្សេងៗ
+                  ឧបករណ៍ &amp; ប្រព័ន្ធ
                 </h3>
-                {otherSkills.map((skill, index) => (
+                {skills.other.map((skill, index) => (
                   <SkillBar
-                    key={skill.name}
+                    key={skill.id}
                     name={skill.name}
                     percentage={skill.percentage}
                     delay={index * 100 + 1000}
