@@ -87,14 +87,12 @@ class PortfolioSeeder extends Seeder
             ]
         );
 
-        Project::query()->delete();
-
         $projects = [
             // Featured across categories
             [
                 'title' => 'Derleng App',
                 'description' => 'កម្មវិធីទូរស័ព្ទសម្រាប់ស្វែងរកទីតាំងកម្សាន្ត និងទេសចរណ៍ បង្កើតដោយ Flutter។',
-                'image' => $this->resolveProjectImage('Derleng App', '/assets/images/projects/project-5.jpg'),
+                'image' => $this->resolveProjectImage('Derleng App', '/assets/images/projects/Derleng App.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'Mobile'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/derleng-app',
@@ -105,7 +103,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'V-Tube',
                 'description' => 'គេហទំព័រវីដេអូទំនើប បង្កើតដោយ Next.js និង TypeScript ជាមួយការរចនា UI ស្អាត។',
-                'image' => $this->resolveProjectImage('V-Tube', '/assets/images/projects/project-2.jpg'),
+                'image' => $this->resolveProjectImage('V-Tube', '/assets/images/projects/V-Tube.jpg'),
                 'technologies' => ['Next.js', 'TypeScript', 'Tailwind CSS'],
                 'demo_link' => 'https://v-tube-five.vercel.app',
                 'repo_link' => 'https://github.com/VisutSEM/v-tube',
@@ -116,7 +114,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Laravel Blog API',
                 'description' => 'RESTful API សម្រាប់ប្រព័ន្ធប្លុក រួមមាន Docker, Nginx, Postman collection និង PHPUnit tests។',
-                'image' => $this->resolveProjectImage('Laravel Blog API', '/assets/images/projects/project-3.jpg'),
+                'image' => $this->resolveProjectImage('Laravel Blog API', '/assets/images/projects/Laravel Blog API.jpg'),
                 'technologies' => ['Laravel', 'PHP', 'Docker', 'REST API'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/laravel_blog_api',
@@ -127,7 +125,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'V-Studio',
                 'description' => 'កម្មវិធី Desktop AI Video Generator (Tauri 2 + React 19 + Rust) សម្រាប់បង្កើតវីដេអូរឿងខ្មែរ 2D ពី Script, Voice, Images រហូតដល់ Export។',
-                'image' => $this->resolveProjectImage('V-Studio', '/assets/images/projects/project-6.jpg'),
+                'image' => $this->resolveProjectImage('V-Studio', '/assets/images/projects/V-Studio.jpg'),
                 'technologies' => ['Tauri 2', 'React 19', 'Rust', 'AI Video'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/V-Studio',
@@ -138,7 +136,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Ecommerce Flutter',
                 'description' => 'កម្មវិធីលក់ទំនិញអនឡាញលើទូរស័ព្ទ បង្កើតដោយ Flutter និង Firebase។',
-                'image' => $this->resolveProjectImage('Ecommerce Flutter', '/assets/images/projects/project-1.jpg'),
+                'image' => $this->resolveProjectImage('Ecommerce Flutter', '/assets/images/projects/Ecommerce Flutter.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'Firebase'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/Ecommerce_Flutter',
@@ -149,7 +147,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'AI Trader',
                 'description' => 'ប្រព័ន្ធវិភាគ និងជួញដូរជាមួយ AI ដែលមានទាំង Frontend និង Backend។',
-                'image' => $this->resolveProjectImage('AI Trader', '/assets/images/projects/project-4.jpg'),
+                'image' => $this->resolveProjectImage('AI Trader', '/assets/images/projects/AI Trader.jpg'),
                 'technologies' => ['Full-Stack', 'JavaScript', 'AI'],
                 'demo_link' => 'https://frontend-eta-brown-15.vercel.app',
                 'repo_link' => 'https://github.com/VisutSEM/ai-trader',
@@ -172,7 +170,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Web Admin',
                 'description' => 'ផ្ទាំងគ្រប់គ្រងគេហទំព័រ បង្កើតដោយ Vue 3, TypeScript, Vitest និង Playwright។',
-                'image' => $this->resolveProjectImage('Web Admin', '/assets/images/projects/project-2.jpg'),
+                'image' => $this->resolveProjectImage('Web Admin', '/assets/images/projects/Web Admin.jpg'),
                 'technologies' => ['Vue 3', 'TypeScript', 'Vite'],
                 'demo_link' => 'https://web-admin-snowy-rho.vercel.app',
                 'repo_link' => 'https://github.com/VisutSEM/web-admin',
@@ -194,7 +192,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Wedding Web',
                 'description' => 'គេហទំព័រធៀបការខ្មែរអនឡាញ (ខ្មែរ/អង់គ្លេស) រួមមាន Countdown, Bakong KHQR, Photo Gallery, Guestbook និងតន្ត្រី Web Audio។',
-                'image' => $this->resolveProjectImage('Wedding Web', '/assets/images/projects/project-5.jpg'),
+                'image' => $this->resolveProjectImage('Wedding Web', '/assets/images/projects/Wedding Web.jpg'),
                 'technologies' => ['HTML', 'CSS', 'JavaScript', 'KHQR'],
                 'demo_link' => 'https://wwdding-web.vercel.app',
                 'repo_link' => 'https://github.com/VisutSEM/wwdding-web',
@@ -205,7 +203,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Khmer Portfolio',
                 'description' => 'គេហទំព័រផលប័ត្រផ្ទាល់ខ្លួនជាភាសាខ្មែរ បង្កើតដោយ React, TypeScript និង Tailwind CSS។',
-                'image' => $this->resolveProjectImage('Khmer Portfolio', '/assets/images/projects/project-6.jpg'),
+                'image' => $this->resolveProjectImage('Khmer Portfolio', '/assets/images/projects/Khmer Portfolio.png'),
                 'technologies' => ['React', 'TypeScript', 'Tailwind CSS'],
                 'demo_link' => 'https://khmer-portfolio-project-masterpiece.vercel.app',
                 'repo_link' => 'https://github.com/VisutSEM/khmer-portfolio-project-masterpiece',
@@ -217,7 +215,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Siem Reap Tour App',
                 'description' => 'គម្រោងសាកលវិទ្យាល័យន័រតុន (ឆ្នាំទី៣ ឆមាសទី១) សម្រាប់ណែនាំទេសចរណ៍ខេត្តសៀមរាប។',
-                'image' => $this->resolveProjectImage('Siem Reap Tour App', '/assets/images/projects/project-5.jpg'),
+                'image' => $this->resolveProjectImage('Siem Reap Tour App', '/assets/images/projects/Siem Reap Tour App.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'Mobile UI'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/Siem-Reap-Tour-App',
@@ -228,7 +226,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Flutter Movie App',
                 'description' => 'កម្មវិធីទូរស័ព្ទបង្ហាញព័ត៌មានភាពយន្ត បង្កើតដោយ Flutter និង Dart។',
-                'image' => $this->resolveProjectImage('Flutter Movie App', '/assets/images/projects/project-1.jpg'),
+                'image' => $this->resolveProjectImage('Flutter Movie App', '/assets/images/projects/Flutter Movie App.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'REST API'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/flutter-movie-app',
@@ -239,7 +237,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'ACLEDA UI Clone',
                 'description' => 'ការរចនា និងសាកល្បង UI កម្មវិធីធនាគារ ACLEDA ដោយប្រើ Flutter។',
-                'image' => $this->resolveProjectImage('ACLEDA UI Clone', '/assets/images/projects/project-2.jpg', ['ACELEDA-UI']),
+                'image' => $this->resolveProjectImage('ACLEDA UI Clone', '/assets/images/projects/ACELEDA-UI.png', ['ACELEDA-UI']),
                 'technologies' => ['Flutter', 'Dart', 'UI/UX'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/VisutSEM/ACELEDA-UI-',
@@ -287,7 +285,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'NextGenAcademy CodeLearning',
                 'description' => 'គម្រោងសហការអភិវឌ្ឍគេហទំព័ររៀនសរសេរកូដ បង្កើតដោយ Vue និង Tailwind CSS (រួមចំណែកបន្ថែមមុខងារ Course)។',
-                'image' => $this->resolveProjectImage('NextGenAcademy CodeLearning', '/assets/images/projects/project-2.jpg'),
+                'image' => $this->resolveProjectImage('NextGenAcademy CodeLearning', '/assets/images/projects/NextGenAcademy CodeLearning.jpg'),
                 'technologies' => ['Vue', 'JavaScript', 'Team Project'],
                 'demo_link' => 'https://next-gen-academy-code-learning.vercel.app',
                 'repo_link' => 'https://github.com/Chum-Phula/NextGenAcademy-CodeLearning',
@@ -299,7 +297,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'KH Driving Rule App',
                 'description' => 'កម្មវិធីទូរស័ព្ទរៀនច្បាប់ចរាចរណ៍កម្ពុជា បង្កើតដោយ Flutter (រួមចំណែកផ្នែក Driving Skill, Right Of Way & UI Views)។',
-                'image' => $this->resolveProjectImage('KH Driving Rule App', '/assets/images/projects/project-5.jpg'),
+                'image' => $this->resolveProjectImage('KH Driving Rule App', '/assets/images/projects/KH Driving Rule App.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'Team Project'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/Narak76543/kh_driving_rule_app',
@@ -311,7 +309,7 @@ class PortfolioSeeder extends Seeder
             [
                 'title' => 'Librarian Mobile',
                 'description' => 'កម្មវិធីទូរស័ព្ទគ្រប់គ្រងបណ្ណាល័យ បង្កើតដោយ Flutter (រួមចំណែក Login Screen, Status Color & Bottom Navbar)។',
-                'image' => $this->resolveProjectImage('Librarian Mobile', '/assets/images/projects/project-1.jpg'),
+                'image' => $this->resolveProjectImage('Librarian Mobile', '/assets/images/projects/Librarian Mobile.jpg'),
                 'technologies' => ['Flutter', 'Dart', 'Team Project'],
                 'demo_link' => null,
                 'repo_link' => 'https://github.com/Narak76543/librarain_mobile',
@@ -359,10 +357,11 @@ class PortfolioSeeder extends Seeder
         ];
 
         foreach ($projects as $project) {
-            Project::query()->create($project);
+            Project::query()->updateOrCreate(
+                ['repo_link' => $project['repo_link']],
+                $project
+            );
         }
-
-        Skill::query()->delete();
 
         $skills = [
             // Frontend & Mobile (derived from GitHub repositories)
@@ -386,7 +385,10 @@ class PortfolioSeeder extends Seeder
         ];
 
         foreach ($skills as $skill) {
-            Skill::query()->create($skill);
+            Skill::query()->updateOrCreate(
+                ['name' => $skill['name'], 'category' => $skill['category']],
+                $skill
+            );
         }
 
         // Clear demo testimonials without email so only real visitor comments appear
